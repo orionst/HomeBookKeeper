@@ -1,0 +1,115 @@
+<resources>
+    <!-- App & General -->
+    <string name="app_name">Home Book Keeper</string>
+    <string name="app_subtitle">Personal Library &amp; Shelf Organizer</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="add">Add</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="retry">Retry</string>
+    <string name="confirm">Confirm</string>
+    <string name="done">Done</string>
+    <string name="search">Search</string>
+    <string name="filter">Filter</string>
+    <string name="clear">Clear</string>
+    <string name="all">All</string>
+    <string name="none">None</string>
+
+    <!-- Book Form & Details -->
+    <string name="book_title">Title</string>
+    <string name="book_title_hint">Enter book title…</string>
+    <string name="book_description">Description</string>
+    <string name="book_description_hint">Enter author, genre, or notes…</string>
+    <string name="location_header">Storage Location</string>
+    <string name="cabinet">Cabinet</string>
+    <string name="cabinet_hint">e.g. Cabinet 1</string>
+    <string name="shelf">Shelf</string>
+    <string name="shelf_hint">e.g. Shelf 3</string>
+    <string name="row">Row</string>
+    <string name="row_hint">e.g. Front Row</string>
+    <string name="photos_header">Photos</string>
+    <string name="add_photo">Add Photo</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="choose_gallery">Choose from Gallery</string>
+    <string name="book_photo_number">Book photo %1$d</string>
+    <string name="remove_photo_number">Remove photo %1$d</string>
+    <string name="remove_photo">Remove Photo</string>
+    <string name="add_book_title">Add New Book</string>
+    <string name="edit_book_title">Edit Book</string>
+    <string name="book_details_title">Book Details</string>
+    <string name="created_at">Added: %1$s</string>
+    <string name="unspecified_location">Location not specified</string>
+
+    <!-- Search & Filters -->
+    <string name="search_hint">Search</string>
+    <string name="search_placeholder">Search books</string>
+    <string name="filter_by_location">Filter by Location</string>
+    <string name="filter_cabinet_label">Cabinet</string>
+    <string name="filter_shelf_label">Shelf</string>
+    <string name="filter_row_label">Row</string>
+    <string name="clear_filters">Clear Filters</string>
+    <string name="all_cabinets">All Cabinets</string>
+    <string name="all_shelves">All Shelves</string>
+    <string name="all_rows">All Rows</string>
+    <string name="results_count">Found %1$d books</string>
+
+    <!-- Camera & AI Recognition -->
+    <string name="camera_title">Camera</string>
+    <string name="capture_photo">Capture Photo</string>
+    <string name="camera_permission_rationale">Camera permission is required to capture book covers and scan text with AI.</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="switch_camera">Switch Camera</string>
+    <string name="toggle_flash">Toggle Flash</string>
+    <string name="camera_error">Camera initialization error: %1$s</string>
+    <string name="ai_recognition">Recognize text</string>
+    <string name="recognize_text">Recognize Cover Text</string>
+    <string name="scanning">Scanning cover text…</string>
+    <string name="ai_status_analyzing">Analyzing book cover text…</string>
+    <string name="ai_status_success">Text recognition complete</string>
+    <string name="ai_status_error">Text recognition error: %1$s</string>
+    <string name="recognition_success">Text recognized successfully</string>
+    <string name="recognition_no_text">No readable text found on cover</string>
+    <string name="use_recognized_title">Use as Title</string>
+    <string name="use_recognized_desc">Append to Description</string>
+    <string name="title_candidate">Candidate Title</string>
+    <string name="description_candidate">Candidate Description</string>
+
+    <!-- Dialogs & Messages -->
+    <string name="delete_dialog_title">Delete Book?</string>
+    <string name="delete_dialog_message">Are you sure you want to delete "%1$s"? This action cannot be undone.</string>
+    <string name="save_success">Book saved successfully</string>
+    <string name="delete_success">Book deleted</string>
+    <string name="error_empty_title">Book title cannot be empty</string>
+    <string name="error_save_book">Error saving book: %1$s</string>
+    <string name="error_delete_book">Error deleting book: %1$s</string>
+    <string name="error_text_recognition">Text recognition failed</string>
+    <string name="error_generic">An error occurred: %1$s</string>
+    <string name="empty_library_title">Your library is empty</string>
+    <string name="empty_library_subtitle">Tap the + button to add your first book to a cabinet shelf.</string>
+    <string name="no_search_results">No matching books found</string>
+    <string name="offline_mode">Working in offline mode</string>
+    <string name="sync_status_synced">Synced with cloud</string>
+    <string name="sync_status_pending">Offline (pending sync)</string>
+    <string name="open_image">Open image…</string>
+    <string name="start_camera">Start camera</string>
+    <string name="camera_unavailable">Cannot open the camera. Check permissions or choose an image.</string>
+    <string name="invalid_image">Unable to read the selected image.</string>
+    <string name="required_field">Required field</string>
+    <string name="book_open_failure">Could not open the book</string>
+    <string name="clear_search_query">Clear search query</string>
+    <string name="reset_search_filters">Reset search and filters</string>
+    <string name="discard_changes_title">Discard unsaved changes?</string>
+    <string name="discard_changes_message">Your changes to this book will be lost.</string>
+    <string name="discard_changes">Discard changes</string>
+    <string name="keep_editing">Continue editing</string>
+    <string name="saving_book">Saving…</string>
+    <string name="deleting_book">Deleting…</string>
+    <string name="select_book_hint">Select a book from the list.</string>
+    <string name="select_or_add_book_hint">Select or add a book to see it here.</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+</resources>
