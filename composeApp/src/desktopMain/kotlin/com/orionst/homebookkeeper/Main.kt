@@ -18,8 +18,9 @@ import com.orionst.homebookkeeper.feature.photos.presentation.DesktopCameraViewM
 import com.orionst.homebookkeeper.feature.scanner.data.DesktopRecognizer
 import com.orionst.homebookkeeper.resources.Res
 import com.orionst.homebookkeeper.resources.app_name
-import com.orionst.homebookkeeper.resources.close
-import com.orionst.homebookkeeper.resources.owner
+import com.orionst.homebookkeeper.ui.messages.resources.Res as MessagesRes
+import com.orionst.homebookkeeper.ui.messages.resources.close
+import com.orionst.homebookkeeper.ui.messages.resources.owner
 import java.io.File
 import org.jetbrains.compose.resources.stringResource
 

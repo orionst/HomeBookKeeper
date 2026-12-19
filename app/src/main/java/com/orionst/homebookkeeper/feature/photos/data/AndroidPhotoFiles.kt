@@ -6,8 +6,8 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.core.graphics.scale
 import androidx.core.net.toUri
-import com.orionst.homebookkeeper.core.domain.LibraryFailure
-import com.orionst.homebookkeeper.core.domain.Problem
+import com.orionst.homebookkeeper.common.LibraryFailure
+import com.orionst.homebookkeeper.common.Problem
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID

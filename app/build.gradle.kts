@@ -39,8 +39,12 @@ android {
 dependencies {
     implementation(libs.work)
     implementation(project(":composeApp"))
+    implementation(project(":common"))
     implementation(project(":core:database"))
     implementation(project(":core:uikit"))
+    implementation(project(":feature:auth"))
+    implementation(project(":feature:photos"))
+    implementation(project(":feature:scanner"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.accompanist.permissions)
     implementation(libs.androidx.activity.compose)

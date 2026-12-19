@@ -14,8 +14,8 @@ deployment are in `firebase/README.md` (both in Russian).
 
 ```sh
 # Single test class or method (desktop JVM runs commonTest too)
-./gradlew :composeApp:desktopTest --tests '*SyncEngineTest*'
-./gradlew :composeApp:testAndroidHostTest --tests '*PhotoViewModelTest*'
+./gradlew :feature:sync:desktopTest --tests '*SyncEngineTest*'
+./gradlew :feature:photos:testAndroidHostTest --tests '*PhotoViewModelTest*'
 ./gradlew :app:testDebugUnitTest --tests '*PhotoViewModelTest*'
 
 # Firestore integration tests: start emulators first in another terminal
@@ -34,39 +34,48 @@ separate `.kmptest` application id so it never touches a real install.
 
 ## Architecture
 
-Four Gradle modules: `:composeApp` (KMP library: `commonMain`, `androidMain`, `desktopMain`)
-holds nearly all logic and UI; `:core:uikit` (KMP library) holds the theme `HomeBookKeeperTheme`
-and base components that do not depend on the app's domain or strings; `:core:database` (KMP
-library) owns Room; `:app` is a thin Android launcher that adds CameraX, ML Kit, Tesseract,
-Keystore and WorkManager and builds the graph in `app/.../di/AppContainer.kt`. Desktop starts from
-`desktopMain/.../Main.kt`. Code is organised by `feature/<name>/{data,domain,presentation}` plus
-`core/` (network, shared presentation helpers). Feature-specific composables stay in their feature
-package, not in `:core:uikit`.
+Modules follow the chain in AGENTS.md. `:common` holds `Problem`, `LibraryFailure` and
+`ActionModel`. `:core:database` owns Room, `:core:firebase` the Firebase REST client and
+`:core:uikit` the theme `HomeBookKeeperTheme`. `:ui:messages` holds `ActionMessage`, error texts
+and strings shared by several modules. Each feature is `:feature:<name>` (`auth`, `books`,
+`family`, `photos`, `scanner`, `sync`) with `data`, `domain` and `presentation` packages; what
+other features need from it lives in `:api:<name>` (`auth`: `Account`; `photos`: `PhotoImporter`,
+`photoIdPattern`; `books`: `Book`, `Location`, `BookRepository` and the book record mapping).
+
+`:composeApp` assembles the features: `di/` builds the graph, `workspace/` selects the active
+library and shows `CloudPanel`, `desktopMain/.../Main.kt` starts Desktop. `:app` is a thin Android
+launcher that adds CameraX, ML Kit, Tesseract, Keystore and WorkManager and builds the graph in
+`app/.../di/AppContainer.kt`. `build-logic/` holds the Gradle setup shared by all library modules.
+
+Every module has its own generated `Res` class. A file that needs strings of another module
+imports that class under an alias, such as `Res as MessagesRes`. `AdaptiveBookScreen` does not
+know the scanner or the photo cache: `LibraryApp` passes it the photo URIs, the scanner panel and
+their callbacks.
 
 ### Database module
 
 `:core:database` knows nothing about the app's domain. Its public API is `LibraryDatabase`
 (opened by `openLibraryDatabase(...)` per platform): per-table `*LocalDataSource` interfaces that
 take and return plain `*Record` classes, plus `transaction { }`. Room entities, DAOs and
-`AppDatabase` are `internal`. Mapping records to domain models (`BookRecordMapping.kt`,
-`FamilyRecordMapping.kt`) and all sync merge rules live in `:composeApp`; `LocalSyncStore` runs
-them inside `transaction { }` so a book and its outbox entry are written atomically
-(`LibraryDatabaseTest` covers commit and rollback). Table and column names must not change: the
-schema is `version = 1`, `exportSchema = false`, with no migrations.
+`AppDatabase` are `internal`. Mapping records to domain models lives in `:api:books`
+(`BookRecordMapping.kt`) and `:feature:family` (`FamilyRecordMapping.kt`), sync merge rules in
+`:feature:sync`; `LocalSyncStore` runs them inside `transaction { }` so a book and its outbox
+entry are written atomically (`LibraryDatabaseTest` covers commit and rollback). Table and column
+names must not change: the schema is `version = 1`, `exportSchema = false`, with no migrations.
 
 ### Manual DI
 
 There is no DI framework. `di/LibraryGraph` is the root: each platform implements
 `LibraryPlatform` (session vault, photo files, `database(name)`, background scheduling) and passes
 it in. `LibraryGraph.androidEmulator(...)` points the same graph at local Firebase emulators.
-Firebase is accessed through a hand-written Ktor REST client (`core/network/Firebase.kt`,
+Firebase is accessed through a hand-written Ktor REST client (`:core:firebase`: `Firebase.kt`,
 `Firestore.kt`), not the Firebase SDK, so it works identically on JVM Desktop.
 
 ### Libraries and database isolation
 
-`LibraryWorkspace` (feature/sync/domain) owns the session, the current family and the active
-`Library`. `di/LibraryFactory.open(account)` builds a `Library` — a bundle of book/photo use cases
-plus an optional `SyncCoordinator`:
+`LibraryWorkspace` (`:composeApp`, `workspace/`) owns the session, the current family and the
+active `Library`. `di/LibraryFactory.open(account)` builds a `Library` — a bundle of book/photo
+use cases plus an optional `SyncCoordinator`:
 
 - Guest (no account or no family): `library-local.db`, `LocalBookRepository`,
   `LocalPhotoRepository`, no sync.
@@ -86,8 +95,8 @@ tombstones. `SyncLoop` runs while the app is in the foreground: every 30 s after
 `LibraryPlatform.scheduleBackground()`. Photos are content-addressed by SHA-256, compressed to
 ≤1600 px / ≤700 KiB JPEG and downloaded on demand.
 
-Errors cross layers as `LibraryFailure(Problem)` (`core/domain/LibraryFailure.kt`) and are
-localized in presentation through `UiText`.
+Errors cross layers as `LibraryFailure(Problem)` (`:common`) and are localized in
+presentation through `Problem.message()` in `:ui:messages`; books use their own `UiText`.
 
 ### Firebase files
 

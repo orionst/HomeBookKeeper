@@ -1,6 +1,6 @@
 package com.orionst.homebookkeeper
 
-import com.orionst.homebookkeeper.feature.books.domain.model.Book
+import com.orionst.homebookkeeper.api.books.Book
 import com.orionst.homebookkeeper.feature.scanner.data.DesktopRecognizer
 import java.awt.Color
 import java.awt.Font

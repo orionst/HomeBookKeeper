@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -31,7 +32,19 @@ dependencyResolutionManagement {
 
 rootProject.name = "HomeBookKeeper"
 
+include(":api:auth")
+include(":api:books")
+include(":api:photos")
 include(":app")
+include(":common")
 include(":composeApp")
 include(":core:database")
+include(":core:firebase")
 include(":core:uikit")
+include(":feature:auth")
+include(":feature:books")
+include(":feature:family")
+include(":feature:photos")
+include(":feature:scanner")
+include(":feature:sync")
+include(":ui:messages")

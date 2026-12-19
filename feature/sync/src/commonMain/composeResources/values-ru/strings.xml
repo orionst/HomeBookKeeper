@@ -1,0 +1,7 @@
+<resources>
+    <string name="confirm">Подтвердить</string>
+    <string name="mine">На устройстве</string>
+    <string name="theirs">В облаке</string>
+    <string name="removed">Удалено</string>
+    <string name="version">Версия</string>
+</resources>

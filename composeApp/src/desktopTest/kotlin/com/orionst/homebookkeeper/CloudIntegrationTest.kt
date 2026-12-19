@@ -1,18 +1,18 @@
 package com.orionst.homebookkeeper
 
-import com.orionst.homebookkeeper.core.domain.LibraryFailure
-import com.orionst.homebookkeeper.core.domain.Problem
-import com.orionst.homebookkeeper.core.network.FirebaseConfig
-import com.orionst.homebookkeeper.core.network.FirebaseHttp
-import com.orionst.homebookkeeper.core.network.Firestore
-import com.orionst.homebookkeeper.core.network.json
-import com.orionst.homebookkeeper.core.network.text
+import com.orionst.homebookkeeper.api.books.Book
+import com.orionst.homebookkeeper.common.LibraryFailure
+import com.orionst.homebookkeeper.common.Problem
+import com.orionst.homebookkeeper.core.firebase.FirebaseConfig
+import com.orionst.homebookkeeper.core.firebase.FirebaseHttp
+import com.orionst.homebookkeeper.core.firebase.Firestore
+import com.orionst.homebookkeeper.core.firebase.json
+import com.orionst.homebookkeeper.core.firebase.text
 import com.orionst.homebookkeeper.di.LibraryGraph
 import com.orionst.homebookkeeper.di.LibraryPlatform
 import com.orionst.homebookkeeper.di.firebaseClient
 import com.orionst.homebookkeeper.feature.auth.data.FirebaseAuth
 import com.orionst.homebookkeeper.feature.auth.data.SessionVault
-import com.orionst.homebookkeeper.feature.books.domain.model.Book
 import com.orionst.homebookkeeper.feature.sync.domain.Field
 import com.orionst.homebookkeeper.feature.sync.domain.Status
 import java.awt.image.BufferedImage

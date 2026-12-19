@@ -1,0 +1,9 @@
+<resources>
+    <string name="create_family">Create family</string>
+    <string name="family_name">Family name</string>
+    <string name="invite">Invite by email</string>
+    <string name="remove_member">Remove member</string>
+    <string name="accept">Accept</string>
+    <string name="reject">Decline</string>
+    <string name="invited">Invitation created</string>
+</resources>

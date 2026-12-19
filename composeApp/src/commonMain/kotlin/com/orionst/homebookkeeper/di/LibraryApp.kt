@@ -17,14 +17,17 @@ import com.orionst.homebookkeeper.feature.auth.presentation.AuthViewModel
 import com.orionst.homebookkeeper.feature.books.presentation.AdaptiveBookScreen
 import com.orionst.homebookkeeper.feature.books.presentation.BookEditorViewModel
 import com.orionst.homebookkeeper.feature.books.presentation.BookListViewModel
+import com.orionst.homebookkeeper.feature.books.presentation.BookScannerContent
 import com.orionst.homebookkeeper.feature.family.presentation.FamilyViewModel
 import com.orionst.homebookkeeper.feature.photos.presentation.PhotoViewModel
 import com.orionst.homebookkeeper.feature.scanner.domain.BookTextRecognizer
 import com.orionst.homebookkeeper.feature.scanner.domain.RecognizeBookCoverUseCase
+import com.orionst.homebookkeeper.feature.scanner.presentation.AiScannerState
+import com.orionst.homebookkeeper.feature.scanner.presentation.BookScannerComponent
 import com.orionst.homebookkeeper.feature.scanner.presentation.BookScannerViewModel
-import com.orionst.homebookkeeper.feature.sync.presentation.CloudPanel
-import com.orionst.homebookkeeper.feature.sync.presentation.LibraryViewModel
 import com.orionst.homebookkeeper.feature.sync.presentation.SyncViewModel
+import com.orionst.homebookkeeper.workspace.CloudPanel
+import com.orionst.homebookkeeper.workspace.LibraryViewModel
 
 @Composable
 fun LibraryApp(
@@ -81,12 +84,32 @@ fun LibraryApp(
                     }
                 }
 
+                val photoUris by photos.photoUris.collectAsStateWithLifecycle()
+                val scan by scanner.state.collectAsStateWithLifecycle()
+                val scannerPanel: BookScannerContent? = if (scan !is AiScannerState.Idle) {
+                    { onUseTitle, onUseDescription, onRetry, enabled ->
+                        BookScannerComponent(
+                            scannerState = scan,
+                            onUseTitle = onUseTitle,
+                            onUseDescription = onUseDescription,
+                            onRetry = onRetry,
+                            enabled = enabled,
+                        )
+                    }
+                } else {
+                    null
+                }
+
                 AdaptiveBookScreen(
                     list = list,
                     viewModel = editor,
-                    scanner = scanner,
-                    photos = photos,
+                    photoUris = photoUris,
+                    onPhotoShown = photos::onPhotoShown,
+                    onPhotoHidden = photos::onPhotoHidden,
+                    onScanPhoto = scanner::scan,
+                    onResetScanner = scanner::reset,
                     modifier = modifier.fillMaxSize().statusBarsPadding(),
+                    scanner = scannerPanel,
                     catalogHeader = {
                         CloudPanel(
                             auth = auth,

@@ -1,0 +1,27 @@
+<resources>
+    <string name="cancel">Отмена</string>
+    <string name="close">Закрыть</string>
+    <string name="book_title">Название</string>
+    <string name="book_description">Описание</string>
+    <string name="cabinet">Шкаф</string>
+    <string name="shelf">Полка</string>
+    <string name="row">Ряд</string>
+    <string name="ai_recognition">Распознать текст</string>
+    <string name="password">Пароль</string>
+    <string name="email">Электронная почта</string>
+    <string name="reset">Восстановить пароль</string>
+    <string name="sent">Проверьте почту</string>
+    <string name="verification">Подтвердите адрес по ссылке в письме. Если адрес ещё не подтверждён, при проверке ссылка придёт снова.</string>
+    <string name="owner">Владелец</string>
+    <string name="refresh">Обновить</string>
+    <string name="local_note">Локальные книги останутся на устройстве. У семьи будет отдельная библиотека.</string>
+    <string name="conflicts">Разрешить конфликты</string>
+    <string name="access_problem">Нет доступа. Обновите данные семьи.</string>
+    <string name="credential_problem">Проверьте email и пароль. При регистрации нужно не менее шести символов.</string>
+    <string name="quota_problem">Достигнут лимит запросов. Повторите позже.</string>
+    <string name="session_problem">Выйдите и войдите снова.</string>
+    <string name="invalid_problem">Проверьте данные или обновите перед повтором.</string>
+    <string name="storage_problem">Ошибка доступа к файлам или защищённому хранилищу.</string>
+    <string name="unexpected_problem">Не удалось выполнить действие. Повторите попытку.</string>
+    <string name="offline">Нет подключения</string>
+</resources>

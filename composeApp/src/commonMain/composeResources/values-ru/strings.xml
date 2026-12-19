@@ -3,15 +3,8 @@
     <string name="app_name">Домашний Книголюб</string>
     <string name="app_subtitle">Управление личной библиотекой и полками</string>
     <string name="ok">ОК</string>
-    <string name="cancel">Отмена</string>
-    <string name="save">Сохранить</string>
-    <string name="delete">Удалить</string>
     <string name="edit">Редактировать</string>
     <string name="add">Добавить</string>
-    <string name="close">Закрыть</string>
-    <string name="back">Назад</string>
-    <string name="retry">Повторить</string>
-    <string name="confirm">Подтвердить</string>
     <string name="done">Готово</string>
     <string name="search">Поиск</string>
     <string name="filter">Фильтр</string>
@@ -20,96 +13,36 @@
     <string name="none">Нет</string>
 
     <!-- Book Form & Details -->
-    <string name="book_title">Название</string>
     <string name="book_title_hint">Введите название книги…</string>
-    <string name="book_description">Описание</string>
-    <string name="book_description_hint">Введите автора, жанр или примечания…</string>
-    <string name="location_header">Место хранения</string>
-    <string name="cabinet">Шкаф</string>
     <string name="cabinet_hint">Напр., Шкаф 1</string>
-    <string name="shelf">Полка</string>
     <string name="shelf_hint">Напр., Полка 3</string>
-    <string name="row">Ряд</string>
     <string name="row_hint">Напр., Передний ряд</string>
-    <string name="photos_header">Фотографии</string>
     <string name="add_photo">Добавить фото</string>
-    <string name="take_photo">Сделать фото</string>
     <string name="choose_gallery">Выбрать из галереи</string>
-    <string name="book_photo_number">Фотография книги %1$d</string>
-    <string name="remove_photo_number">Удалить фото %1$d</string>
     <string name="remove_photo">Удалить фото</string>
-    <string name="add_book_title">Добавить книгу</string>
-    <string name="edit_book_title">Редактировать книгу</string>
-    <string name="book_details_title">Детали книги</string>
     <string name="created_at">Добавлено: %1$s</string>
-    <string name="unspecified_location">Местоположение не указано</string>
 
     <!-- Search & Filters -->
     <string name="search_hint">Поиск</string>
-    <string name="search_placeholder">Поиск книг</string>
     <string name="filter_by_location">Фильтр по местоположению</string>
     <string name="filter_cabinet_label">Шкаф</string>
     <string name="filter_shelf_label">Полка</string>
     <string name="filter_row_label">Ряд</string>
-    <string name="clear_filters">Очистить фильтры</string>
-    <string name="all_cabinets">Все шкафы</string>
-    <string name="all_shelves">Все полки</string>
-    <string name="all_rows">Все ряды</string>
-    <string name="results_count">Найдено книг: %1$d</string>
 
     <!-- Camera & AI Recognition -->
-    <string name="camera_title">Камера</string>
-    <string name="capture_photo">Сделать снимок</string>
     <string name="camera_permission_rationale">Разрешение на использование камеры требуется для съемки обложек книг и распознавания текста с помощью ИИ.</string>
     <string name="grant_permission">Предоставить разрешение</string>
-    <string name="switch_camera">Переключить камеру</string>
     <string name="toggle_flash">Переключить вспышку</string>
     <string name="camera_error">Ошибка инициализации камеры: %1$s</string>
-    <string name="ai_recognition">Распознать текст</string>
-    <string name="recognize_text">Распознать текст обложки</string>
     <string name="scanning">Сканирование текста обложки…</string>
-    <string name="ai_status_analyzing">Анализ текста обложки книги…</string>
-    <string name="ai_status_success">Распознавание текста завершено</string>
-    <string name="ai_status_error">Ошибка распознавания текста: %1$s</string>
     <string name="recognition_success">Текст успешно распознан</string>
-    <string name="recognition_no_text">Текст на обложке не обнаружен</string>
-    <string name="use_recognized_title">Использовать как название</string>
-    <string name="use_recognized_desc">Добавить к описанию</string>
-    <string name="title_candidate">Возможное название</string>
-    <string name="description_candidate">Возможное описание</string>
 
     <!-- Dialogs & Messages -->
-    <string name="delete_dialog_title">Удалить книгу?</string>
-    <string name="delete_dialog_message">Вы уверены, что хотите удалить книгу «%1$s»? Это действие нельзя отменить.</string>
-    <string name="save_success">Книга успешно сохранена</string>
-    <string name="delete_success">Книга удалена</string>
-    <string name="error_empty_title">Название книги не может быть пустым</string>
     <string name="error_save_book">Ошибка сохранения книги: %1$s</string>
     <string name="error_delete_book">Ошибка удаления книги: %1$s</string>
-    <string name="error_text_recognition">Не удалось распознать текст</string>
     <string name="error_generic">Произошла ошибка: %1$s</string>
-    <string name="empty_library_title">Ваша библиотека пуста</string>
     <string name="empty_library_subtitle">Нажмите кнопку +, чтобы добавить первую книгу на полку.</string>
-    <string name="no_search_results">Совпадающих книг не найдено</string>
     <string name="offline_mode">Работа в автономном режиме</string>
     <string name="sync_status_synced">Синхронизировано с облаком</string>
     <string name="sync_status_pending">Офлайн (ожидает синхронизации)</string>
-    <string name="open_image">Открыть изображение…</string>
-    <string name="start_camera">Включить камеру</string>
-    <string name="camera_unavailable">Не удалось открыть камеру. Проверьте разрешения или выберите изображение.</string>
-    <string name="invalid_image">Не удалось прочитать выбранное изображение.</string>
-    <string name="required_field">Обязательное поле</string>
-    <string name="book_open_failure">Не удалось открыть книгу</string>
-    <string name="clear_search_query">Очистить поисковый запрос</string>
-    <string name="reset_search_filters">Сбросить поиск и фильтры</string>
-    <string name="discard_changes_title">Отменить несохранённые изменения?</string>
-    <string name="discard_changes_message">Изменения в этой книге будут потеряны.</string>
-    <string name="discard_changes">Отменить изменения</string>
-    <string name="keep_editing">Продолжить редактирование</string>
-    <string name="saving_book">Сохранение…</string>
-    <string name="deleting_book">Удаление…</string>
-    <string name="select_book_hint">Выберите книгу из списка.</string>
-    <string name="select_or_add_book_hint">Выберите или добавьте книгу, чтобы открыть её здесь.</string>
-    <string name="show_password">Показать пароль</string>
-    <string name="hide_password">Скрыть пароль</string>
 </resources>

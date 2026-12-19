@@ -1,0 +1,9 @@
+<resources>
+    <string name="camera_title">Камера</string>
+    <string name="capture_photo">Сделать снимок</string>
+    <string name="switch_camera">Переключить камеру</string>
+    <string name="open_image">Открыть изображение…</string>
+    <string name="start_camera">Включить камеру</string>
+    <string name="camera_unavailable">Не удалось открыть камеру. Проверьте разрешения или выберите изображение.</string>
+    <string name="invalid_image">Не удалось прочитать выбранное изображение.</string>
+</resources>

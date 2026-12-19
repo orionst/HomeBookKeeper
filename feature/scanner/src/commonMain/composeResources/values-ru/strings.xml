@@ -1,0 +1,13 @@
+<resources>
+    <string name="retry">Повторить</string>
+    <string name="recognize_text">Распознать текст обложки</string>
+    <string name="ai_status_analyzing">Анализ текста обложки книги…</string>
+    <string name="ai_status_success">Распознавание текста завершено</string>
+    <string name="ai_status_error">Ошибка распознавания текста: %1$s</string>
+    <string name="recognition_no_text">Текст на обложке не обнаружен</string>
+    <string name="use_recognized_title">Использовать как название</string>
+    <string name="use_recognized_desc">Добавить к описанию</string>
+    <string name="title_candidate">Возможное название</string>
+    <string name="description_candidate">Возможное описание</string>
+    <string name="error_text_recognition">Не удалось распознать текст</string>
+</resources>

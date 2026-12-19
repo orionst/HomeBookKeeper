@@ -1,6 +1,6 @@
 # Семейная библиотека Firebase
 
-Android и Desktop используют один REST-клиент в `composeApp/src/commonMain/kotlin/com/orionst/homebookkeeper/core/network/`. Настройки проекта находятся в `FirebaseConfig` в файле `Firebase.kt`. Клиенту нужен ключ веб-приложения: задайте его строкой `firebase.apiKey=…` в `local.properties` или переменной окружения `HBK_FIREBASE_API_KEY`. Задача `:composeApp:generateFirebaseSecrets` превращает его в константу `FIREBASE_API_KEY`, в репозиторий ключ не попадает. Не добавляйте в проект ключи сервисных аккаунтов, пароли или токены.
+Android и Desktop используют один REST-клиент в `core/firebase/src/commonMain/kotlin/com/orionst/homebookkeeper/core/firebase/`. Настройки проекта находятся в `FirebaseConfig` в файле `Firebase.kt`. Клиенту нужен ключ веб-приложения: задайте его строкой `firebase.apiKey=…` в `local.properties` или переменной окружения `HBK_FIREBASE_API_KEY`. Задача `:core:firebase:generateFirebaseSecrets` превращает его в константу `FIREBASE_API_KEY`, в репозиторий ключ не попадает. Не добавляйте в проект ключи сервисных аккаунтов, пароли или токены.
 
 ## Первый запуск
 

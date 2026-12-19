@@ -1,18 +1,18 @@
 package com.orionst.homebookkeeper.di
 
+import com.orionst.homebookkeeper.api.auth.Account
 import com.orionst.homebookkeeper.core.database.LibraryDatabase
-import com.orionst.homebookkeeper.core.network.FirebaseConfig
-import com.orionst.homebookkeeper.core.network.FirebaseHttp
-import com.orionst.homebookkeeper.core.network.Firestore
+import com.orionst.homebookkeeper.core.firebase.FirebaseConfig
+import com.orionst.homebookkeeper.core.firebase.FirebaseHttp
+import com.orionst.homebookkeeper.core.firebase.Firestore
 import com.orionst.homebookkeeper.feature.auth.data.FirebaseAuth
 import com.orionst.homebookkeeper.feature.auth.data.SessionVault
-import com.orionst.homebookkeeper.feature.auth.domain.Account
 import com.orionst.homebookkeeper.feature.family.data.FamilyStore
 import com.orionst.homebookkeeper.feature.photos.data.PhotoFiles
-import com.orionst.homebookkeeper.feature.sync.domain.LibraryLifecycle
-import com.orionst.homebookkeeper.feature.sync.domain.LibraryWorkspace
 import com.orionst.homebookkeeper.feature.sync.domain.SyncLoop
-import com.orionst.homebookkeeper.feature.sync.domain.Workspace
+import com.orionst.homebookkeeper.workspace.LibraryLifecycle
+import com.orionst.homebookkeeper.workspace.LibraryWorkspace
+import com.orionst.homebookkeeper.workspace.Workspace
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout

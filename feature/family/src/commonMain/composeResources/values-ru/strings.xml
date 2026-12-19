@@ -1,0 +1,9 @@
+<resources>
+    <string name="create_family">Создать семью</string>
+    <string name="family_name">Название семьи</string>
+    <string name="invite">Пригласить по email</string>
+    <string name="remove_member">Исключить</string>
+    <string name="accept">Принять</string>
+    <string name="reject">Отклонить</string>
+    <string name="invited">Приглашение создано</string>
+</resources>

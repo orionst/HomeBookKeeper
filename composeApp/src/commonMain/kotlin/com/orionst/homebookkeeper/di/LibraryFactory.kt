@@ -1,12 +1,13 @@
 package com.orionst.homebookkeeper.di
 
+import com.orionst.homebookkeeper.api.auth.Account
+import com.orionst.homebookkeeper.api.books.BookRepository
+import com.orionst.homebookkeeper.api.photos.PhotoImporter
+import com.orionst.homebookkeeper.common.LibraryFailure
+import com.orionst.homebookkeeper.common.Problem
 import com.orionst.homebookkeeper.core.database.LibraryDatabase
-import com.orionst.homebookkeeper.core.domain.LibraryFailure
-import com.orionst.homebookkeeper.core.domain.Problem
-import com.orionst.homebookkeeper.core.network.Firestore
-import com.orionst.homebookkeeper.feature.auth.domain.Account
+import com.orionst.homebookkeeper.core.firebase.Firestore
 import com.orionst.homebookkeeper.feature.books.data.repository.LocalBookRepository
-import com.orionst.homebookkeeper.feature.books.domain.repository.BookRepository
 import com.orionst.homebookkeeper.feature.books.domain.usecase.DeleteBookUseCase
 import com.orionst.homebookkeeper.feature.books.domain.usecase.GetBookUseCase
 import com.orionst.homebookkeeper.feature.books.domain.usecase.ObserveBooksUseCase
@@ -19,16 +20,15 @@ import com.orionst.homebookkeeper.feature.photos.data.FirestorePhotos
 import com.orionst.homebookkeeper.feature.photos.data.LocalPhotoRepository
 import com.orionst.homebookkeeper.feature.photos.data.PhotoFiles
 import com.orionst.homebookkeeper.feature.photos.data.Photos
-import com.orionst.homebookkeeper.feature.photos.domain.PhotoImporter
 import com.orionst.homebookkeeper.feature.photos.domain.PhotoRepository
 import com.orionst.homebookkeeper.feature.photos.domain.ResolvePhotoUriUseCase
 import com.orionst.homebookkeeper.feature.sync.data.BookRemote
 import com.orionst.homebookkeeper.feature.sync.data.LocalSyncStore
 import com.orionst.homebookkeeper.feature.sync.data.SyncedBooks
-import com.orionst.homebookkeeper.feature.sync.domain.Library
-import com.orionst.homebookkeeper.feature.sync.domain.LibraryStore
 import com.orionst.homebookkeeper.feature.sync.domain.SyncCoordinator
 import com.orionst.homebookkeeper.feature.sync.domain.SyncEngine
+import com.orionst.homebookkeeper.workspace.Library
+import com.orionst.homebookkeeper.workspace.LibraryStore
 import okio.ByteString.Companion.encodeUtf8
 
 internal const val DATABASE_NAME = "library-local.db"

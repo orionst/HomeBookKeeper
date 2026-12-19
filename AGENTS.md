@@ -4,12 +4,16 @@
 
 HomeBookKeeper targets Android and JVM Desktop with Compose Multiplatform.
 
-- `composeApp/src/commonMain/kotlin/` contains shared features, Firebase REST clients and dependency wiring in `di/`.
-- `composeApp/src/commonMain/composeResources/` holds Tesseract models and strings. Update `values/` and `values-ru/` together.
+- `composeApp/` assembles the app: dependency wiring in `di/`, library selection in `workspace/` and the Desktop entry point in `desktopMain/`.
+- `common/` holds `Problem`, `LibraryFailure` and `ActionModel`.
 - `core/database/` owns Room behind `LibraryDatabase`; it has no app domain, and table or column changes need a migration.
-- `core/uikit/` holds the theme and base components without app domain or strings. Feature composables stay in their feature package.
-- `androidMain/` handles navigation. The `:app` launcher owns CameraX, ML Kit, Tesseract, Keystore and WorkManager.
-- `desktopMain/` owns the window, OpenCV webcam, file chooser, OCR and system keyring. Desktop data lives in `~/.homebookkeeper/`.
+- `core/firebase/` holds the Firebase REST client; `core/uikit/` holds the theme and base components without app domain or strings.
+- `ui/messages/` holds `ActionMessage`, error texts and strings shared by several modules.
+- `feature/<name>/` holds one feature: `auth`, `books`, `family`, `photos`, `scanner` or `sync`. `api/<name>/` holds what other features need from it.
+- Each module keeps its strings in its own `composeResources/`; update `values/` and `values-ru/` together. Tesseract models live in `feature/scanner`.
+- A feature's `desktopMain/` owns its Desktop code: OpenCV webcam, file chooser, OCR and system keyring. Desktop data lives in `~/.homebookkeeper/`.
+- The `:app` launcher owns CameraX, ML Kit, Tesseract, Keystore and WorkManager.
+- `build-logic/` holds the shared Gradle setup: `homebookkeeper.kmp.library` and `homebookkeeper.kmp.compose`.
 
 ## Build and Run
 
@@ -30,6 +34,10 @@ Follow UDF in `presentation`. Screens render state and send events to ViewModels
 Use descriptive names and single-purpose classes. Propagate cancellation and localize errors. Declare dependencies in `gradle/libs.versions.toml`.
 
 Keep local saves independent of connectivity. Isolate guest and family databases. Store credentials in platform vaults.
+
+### Module dependencies
+
+Split modules by subject area and responsibility, not by layer. Groups form one chain: `:common` depends on nothing; `core` on `:common`; `ui` and `api` on `:common` and `core`; `feature` on all of them. Modules of one group never depend on each other. An `api` module holds only what other features need; everything else stays inside its `feature` module. Only `:composeApp` and `:app` combine features. `:core:uikit` knows nothing about the app; app-aware composables and strings used by two or more modules go to `:ui:messages`.
 
 ### Kotlin style
 
@@ -56,7 +64,7 @@ Follow [Android’s Compose guidelines](https://developer.android.com/develop/ui
 
 Prefer focused checks. Avoid routine app launches and full test runs after individual edits. Use Kotlin Test in `commonTest` and JUnit for platform tests. Name regression suites `<Subject>Test`.
 
-Select relevant Gradle tasks from `:composeApp:desktopTest`, `:composeApp:testAndroidHostTest` and `:app:testDebugUnitTest`. Reserve `:app:connectedDebugAndroidTest` and [sync tests](firebase/README.md) for changes requiring device or integration coverage.
+Tests live in the module they cover. Select relevant Gradle tasks from `:<module>:desktopTest`, `:<module>:testAndroidHostTest` and `:app:testDebugUnitTest`. Reserve `:app:connectedDebugAndroidTest` and [sync tests](firebase/README.md) for changes requiring device or integration coverage.
 
 ## Commits and Pull Requests
 

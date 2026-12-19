@@ -1,0 +1,7 @@
+<resources>
+    <string name="confirm">Confirm</string>
+    <string name="mine">This device</string>
+    <string name="theirs">Cloud</string>
+    <string name="removed">Deleted</string>
+    <string name="version">Version</string>
+</resources>

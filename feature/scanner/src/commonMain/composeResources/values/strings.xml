@@ -1,0 +1,13 @@
+<resources>
+    <string name="retry">Retry</string>
+    <string name="recognize_text">Recognize Cover Text</string>
+    <string name="ai_status_analyzing">Analyzing book cover text…</string>
+    <string name="ai_status_success">Text recognition complete</string>
+    <string name="ai_status_error">Text recognition error: %1$s</string>
+    <string name="recognition_no_text">No readable text found on cover</string>
+    <string name="use_recognized_title">Use as Title</string>
+    <string name="use_recognized_desc">Append to Description</string>
+    <string name="title_candidate">Candidate Title</string>
+    <string name="description_candidate">Candidate Description</string>
+    <string name="error_text_recognition">Text recognition failed</string>
+</resources>

@@ -11,7 +11,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.orionst.homebookkeeper.BookApplication
-import com.orionst.homebookkeeper.core.domain.Problem
+import com.orionst.homebookkeeper.common.Problem
 import java.util.concurrent.TimeUnit
 
 internal class AndroidSyncScheduler(private val context: Context) {

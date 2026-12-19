@@ -19,26 +19,30 @@ import androidx.compose.ui.test.performTextReplacement
 import com.orionst.homebookkeeper.core.uikit.HomeBookKeeperTheme
 import com.orionst.homebookkeeper.di.LibraryApp
 import com.orionst.homebookkeeper.di.LibraryGraph
+import com.orionst.homebookkeeper.feature.auth.resources.Res as AuthRes
+import com.orionst.homebookkeeper.feature.auth.resources.signin
+import com.orionst.homebookkeeper.feature.books.resources.Res as BooksRes
+import com.orionst.homebookkeeper.feature.books.resources.add_book_title
+import com.orionst.homebookkeeper.feature.books.resources.back
+import com.orionst.homebookkeeper.feature.books.resources.delete
+import com.orionst.homebookkeeper.feature.books.resources.discard_changes
+import com.orionst.homebookkeeper.feature.books.resources.discard_changes_title
+import com.orionst.homebookkeeper.feature.books.resources.empty_library_title
+import com.orionst.homebookkeeper.feature.books.resources.error_empty_title
+import com.orionst.homebookkeeper.feature.books.resources.keep_editing
+import com.orionst.homebookkeeper.feature.books.resources.remove_photo_number
+import com.orionst.homebookkeeper.feature.books.resources.save
 import com.orionst.homebookkeeper.feature.scanner.data.DesktopRecognizer
 import com.orionst.homebookkeeper.feature.scanner.domain.BookTextRecognizer
 import com.orionst.homebookkeeper.feature.scanner.domain.RecognizedTextResult
+import com.orionst.homebookkeeper.feature.scanner.resources.Res as ScannerRes
+import com.orionst.homebookkeeper.feature.scanner.resources.use_recognized_title
 import com.orionst.homebookkeeper.resources.Res
-import com.orionst.homebookkeeper.resources.add_book_title
-import com.orionst.homebookkeeper.resources.ai_recognition
-import com.orionst.homebookkeeper.resources.back
-import com.orionst.homebookkeeper.resources.book_title
-import com.orionst.homebookkeeper.resources.close
-import com.orionst.homebookkeeper.resources.delete
-import com.orionst.homebookkeeper.resources.discard_changes
-import com.orionst.homebookkeeper.resources.discard_changes_title
-import com.orionst.homebookkeeper.resources.empty_library_title
-import com.orionst.homebookkeeper.resources.error_empty_title
-import com.orionst.homebookkeeper.resources.keep_editing
 import com.orionst.homebookkeeper.resources.profile
-import com.orionst.homebookkeeper.resources.remove_photo_number
-import com.orionst.homebookkeeper.resources.save
-import com.orionst.homebookkeeper.resources.signin
-import com.orionst.homebookkeeper.resources.use_recognized_title
+import com.orionst.homebookkeeper.ui.messages.resources.Res as MessagesRes
+import com.orionst.homebookkeeper.ui.messages.resources.ai_recognition
+import com.orionst.homebookkeeper.ui.messages.resources.book_title
+import com.orionst.homebookkeeper.ui.messages.resources.close
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
@@ -68,7 +72,7 @@ class DesktopUiTest {
     }
 
     private fun openNewBook() {
-        val add = hasText(text(Res.string.add_book_title)) and hasClickAction()
+        val add = hasText(text(BooksRes.string.add_book_title)) and hasClickAction()
         compose.waitUntil(5_000) {
             compose.onAllNodes(add).fetchSemanticsNodes().isNotEmpty()
         }
@@ -84,10 +88,10 @@ class DesktopUiTest {
             }
         }
         compose.onNodeWithText(text(Res.string.profile)).performClick()
-        compose.onNodeWithText(text(Res.string.signin)).assertExists()
-        compose.onNodeWithText(text(Res.string.close)).performScrollTo().performClick()
+        compose.onNodeWithText(text(AuthRes.string.signin)).assertExists()
+        compose.onNodeWithText(text(MessagesRes.string.close)).performScrollTo().performClick()
         openNewBook()
-        compose.onNodeWithText(text(Res.string.book_title)).assertExists()
+        compose.onNodeWithText(text(MessagesRes.string.book_title)).assertExists()
     }
 
     @Test
@@ -101,22 +105,22 @@ class DesktopUiTest {
             }
         }
         openNewBook()
-        compose.onNode(hasSetTextAction() and hasText(text(Res.string.book_title)))
+        compose.onNode(hasSetTextAction() and hasText(text(MessagesRes.string.book_title)))
             .performTextReplacement("Draft title")
 
         val closeEditor = compose.onNode(
-            hasContentDescription(text(Res.string.back)) or
-                hasContentDescription(text(Res.string.close))
+            hasContentDescription(text(BooksRes.string.back)) or
+                hasContentDescription(text(MessagesRes.string.close))
         )
         closeEditor.performClick()
-        compose.onNodeWithText(text(Res.string.discard_changes_title)).assertExists()
-        compose.onNodeWithText(text(Res.string.keep_editing)).performClick()
+        compose.onNodeWithText(text(BooksRes.string.discard_changes_title)).assertExists()
+        compose.onNodeWithText(text(BooksRes.string.keep_editing)).performClick()
         compose.onNode(hasSetTextAction() and hasText("Draft title")).assertExists()
 
         closeEditor.performClick()
-        compose.onNodeWithText(text(Res.string.discard_changes)).performClick()
-        compose.onNodeWithText(text(Res.string.empty_library_title)).assertExists()
-        compose.onNodeWithText(text(Res.string.save)).assertDoesNotExist()
+        compose.onNodeWithText(text(BooksRes.string.discard_changes)).performClick()
+        compose.onNodeWithText(text(BooksRes.string.empty_library_title)).assertExists()
+        compose.onNodeWithText(text(BooksRes.string.save)).assertDoesNotExist()
     }
 
     @Test
@@ -154,29 +158,29 @@ class DesktopUiTest {
         }
 
         openNewBook()
-        compose.onNodeWithText(text(Res.string.save)).performClick()
-        compose.onNodeWithText(text(Res.string.error_empty_title)).assertExists()
-        compose.onNode(hasSetTextAction() and hasText(text(Res.string.book_title)))
+        compose.onNodeWithText(text(BooksRes.string.save)).performClick()
+        compose.onNodeWithText(text(BooksRes.string.error_empty_title)).assertExists()
+        compose.onNode(hasSetTextAction() and hasText(text(MessagesRes.string.book_title)))
             .assertIsFocused()
-        click(Res.string.ai_recognition)
+        click(MessagesRes.string.ai_recognition)
         compose.onNodeWithText("Simulate capture").performClick()
-        click(Res.string.use_recognized_title)
-        compose.onNodeWithText(text(Res.string.save)).performClick()
+        click(ScannerRes.string.use_recognized_title)
+        compose.onNodeWithText(text(BooksRes.string.save)).performClick()
         openBook(title)
 
-        val removePhoto = text(Res.string.remove_photo_number, 1)
+        val removePhoto = text(BooksRes.string.remove_photo_number, 1)
         compose.onNodeWithContentDescription(removePhoto).performScrollTo().performClick()
         compose.onNodeWithContentDescription(removePhoto).assertDoesNotExist()
         compose
             .onNode(hasSetTextAction() and hasText(title))
             .performTextReplacement("Updated title")
-        compose.onNodeWithText(text(Res.string.save)).performClick()
+        compose.onNodeWithText(text(BooksRes.string.save)).performClick()
         openBook("Updated title")
-        compose.onNodeWithText(text(Res.string.delete)).performClick()
+        compose.onNodeWithText(text(BooksRes.string.delete)).performClick()
         compose
-            .onNode(hasText(text(Res.string.delete)) and hasAnyAncestor(isDialog()))
+            .onNode(hasText(text(BooksRes.string.delete)) and hasAnyAncestor(isDialog()))
             .performClick()
-        val empty = text(Res.string.empty_library_title)
+        val empty = text(BooksRes.string.empty_library_title)
         compose.waitUntil(5_000) {
             compose.onAllNodesWithText(empty).fetchSemanticsNodes().isNotEmpty()
         }

@@ -1,0 +1,9 @@
+<resources>
+    <string name="camera_title">Camera</string>
+    <string name="capture_photo">Capture Photo</string>
+    <string name="switch_camera">Switch Camera</string>
+    <string name="open_image">Open image…</string>
+    <string name="start_camera">Start camera</string>
+    <string name="camera_unavailable">Cannot open the camera. Check permissions or choose an image.</string>
+    <string name="invalid_image">Unable to read the selected image.</string>
+</resources>

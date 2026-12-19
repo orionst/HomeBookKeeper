@@ -1,0 +1,27 @@
+<resources>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="book_title">Title</string>
+    <string name="book_description">Description</string>
+    <string name="cabinet">Cabinet</string>
+    <string name="shelf">Shelf</string>
+    <string name="row">Row</string>
+    <string name="ai_recognition">Recognize text</string>
+    <string name="password">Password</string>
+    <string name="email">Email</string>
+    <string name="reset">Reset password</string>
+    <string name="sent">Check your inbox</string>
+    <string name="verification">Verify your email using the link in your inbox. If unverified, checking sends another link.</string>
+    <string name="owner">Owner</string>
+    <string name="refresh">Refresh</string>
+    <string name="local_note">Local books stay on this device. Creating or joining a family opens a separate library.</string>
+    <string name="conflicts">Resolve conflicts</string>
+    <string name="access_problem">Access denied. Refresh your membership.</string>
+    <string name="credential_problem">Check your email and password. Use at least six characters when registering.</string>
+    <string name="quota_problem">Request limit reached. Try later.</string>
+    <string name="session_problem">Sign out and sign in again.</string>
+    <string name="invalid_problem">Check your input or refresh before retrying.</string>
+    <string name="storage_problem">Cannot access device storage or secure credentials.</string>
+    <string name="unexpected_problem">Operation failed. Please try again.</string>
+    <string name="offline">Offline</string>
+</resources>
